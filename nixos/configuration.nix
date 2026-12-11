@@ -19,6 +19,7 @@
     ./modules/monitoring.nix     # smartd, chrony, sensors, fwupd
     ./modules/firewall.nix
     ./modules/alerts.nix         # Slack alert timers
+    ./modules/gaming.nix         # on-demand Steam game mode (inert at boot)
 
     # This box is WiFi-connected (see wifi.nix header for the secrets file
     # that must exist on the machine). Comment out if it ever gets a wire.

@@ -154,7 +154,7 @@ and remain as reference / for when you want to deviate.
 
 GPT, 1 GiB ESP, rest ext4, everything referenced by label (so the config
 never hardcodes a device path). No swap partition by design: 64 GB RAM, and
-the appliance workload is one VM with a fixed 48 GB — if that math ever
+the appliance workload is one VM with a fixed 40 GB — if that math ever
 stops working, the answer is config, not swap.
 
 **This erases the disk.** Adjust `DISK` if yours differs.

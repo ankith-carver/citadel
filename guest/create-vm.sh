@@ -12,7 +12,7 @@ set -euo pipefail
 
 # ── Knobs ────────────────────────────────────────────────────────────────
 VM_NAME="${VM_NAME:-work-vm}"
-MEMORY_MIB="${MEMORY_MIB:-49152}"        # 48 GiB, fixed. No ballooning.
+MEMORY_MIB="${MEMORY_MIB:-40960}"        # 40 GiB, fixed. No ballooning.
 VCPUS="${VCPUS:-10}"                     # of 24 threads; rest stays with host
 DISK_SIZE_GB="${DISK_SIZE_GB:-500}"      # qcow2 is sparse; this is the cap
 DISK_PATH="${DISK_PATH:-/var/lib/libvirt/images/${VM_NAME}.qcow2}"

@@ -50,6 +50,8 @@ Try in order; each rung survives the failure of the one above:
    guest graphics are broken (exit with `Ctrl+]`).
 4. **Host over LAN**: when host tailscale is down (you got the Slack alert).
 5. **Physical**: iGPU console in the corner of the room. The last rung.
+   Since game mode exists, tty1 belongs to greetd — the text login is
+   **Ctrl+Alt+F2** (tty2).
 
 ## Safe rebuild discipline (host)
 
@@ -134,6 +136,34 @@ virsh start work-vm               # boots as if the upgrade never happened
 Everything written inside the guest *after* the snapshot is gone — that's
 the point. Documents that must survive a rollback should already be synced
 somewhere (backups are the other half of this, `scripts/backup.sh`).
+
+## Game night (on-demand Steam)
+
+The host carries a dormant SteamOS-style session (`nixos/modules/gaming.nix`)
+— Valve's gamescope compositor straight into Big Picture on the iGPU.
+Nothing runs at boot; the appliance is unchanged until you ask.
+
+```bash
+# plug in monitor + keyboard + mouse, then (at the console or over SSH):
+game-mode start      # monitor lights up into Steam
+game-mode stop       # back to a silent headless appliance
+```
+
+Notes:
+
+- **The work VM can keep running.** The 40/24 GB split leaves enough for
+  CS2-class games host-side. Shut the VM down only if you want every core.
+- First run: log into Steam, install the game (CS2 is ~35 GB onto `/`).
+- Exiting Steam inside the session just respawns it (greetd behavior) —
+  `game-mode stop` is how game night actually ends.
+- Expectations: the 2-CU iGPU does casual 720p–1080p/low. If it ever needs
+  to be better, the path is a cheap used dGPU for the host — NOT
+  passthrough.
+- Hosting a LAN dedicated server: open its port (default 27015) in
+  `firewall.nix` first; just *playing* together via Steam needs nothing.
+- The console password/keyboard rules are untouched: game mode is a login
+  session as `ankith` on tty1, started only by someone who already has
+  sudo.
 
 ## Routine health
 

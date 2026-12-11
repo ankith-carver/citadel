@@ -9,6 +9,9 @@ runbooks. When the host changes, the change lands here first.
 
 - **The host is an appliance.** SSH, Tailscale, libvirt/KVM, monitoring,
   alerting, backups. Nothing else — no desktop, no browsing, no dev work.
+  One deliberate, bounded exception: an **on-demand Steam game mode** for
+  LAN nights (inert at boot; `game-mode start` — see
+  [docs/operations.md](docs/operations.md)).
 - **Everything real happens in the guest.** A Fedora Workstation VM
   (`work-vm`) with full-disk LUKS runs the desktop, IDEs, Docker, company
   tooling, documents.
@@ -40,7 +43,7 @@ runbooks. When the host changes, the change lands here first.
 
 ## VM shape (decided; see guest/ for implementation)
 
-- 10 vCPUs (`host-passthrough`), 48 GB fixed memory — no ballooning, no huge
+- 10 vCPUs (`host-passthrough`), 40 GB fixed memory (24 GB stays host-side — headroom for the on-demand game mode) — no ballooning, no huge
   pages, no CPU pinning
 - qcow2 on host ext4, virtio-scsi with `discard=unmap`
 - virtio-gpu 2D only; UEFI + emulated TPM 2.0 (swtpm)

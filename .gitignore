@@ -6,6 +6,9 @@ hardware-configuration.nix
 *.qcow2
 *.iso
 
+# macOS droppings
+.DS_Store
+
 # Anything secret. Nothing in the repo should ever need these patterns to
 # match, but they're a belt-and-braces guard.
 *.key

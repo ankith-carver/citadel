@@ -9,9 +9,9 @@
   <name>work-vm</name>
 
   <!-- Fixed allocation: memory == currentMemory, and no ballooning device
-       (see <memballoon> below). 48 GiB of the host's 64. -->
-  <memory unit="GiB">48</memory>
-  <currentMemory unit="GiB">48</currentMemory>
+       (see <memballoon> below). 40 GiB of the host's 64; 24 GiB stays host-side. -->
+  <memory unit="GiB">40</memory>
+  <currentMemory unit="GiB">40</currentMemory>
 
   <!-- 10 of 24 host threads. Deliberately no <cputune>/pinning. -->
   <vcpu placement="static">10</vcpu>

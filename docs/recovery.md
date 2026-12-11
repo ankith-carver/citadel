@@ -81,7 +81,7 @@ Option B — re-create the definition around the restored disk:
 # import the existing disk with the same spec:
 virt-install \
   --name work-vm \
-  --memory 49152 --vcpus 10 --cpu host-passthrough \
+  --memory 40960 --vcpus 10 --cpu host-passthrough \
   --memballoon model=none \
   --machine q35 --boot uefi \
   --tpm model=tpm-crb,backend.type=emulator,backend.version=2.0 \
