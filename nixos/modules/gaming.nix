@@ -62,6 +62,14 @@
     };
   };
   systemd.services.greetd.wantedBy = lib.mkForce [ ];
+  # …and that alone is NOT enough: the greetd module also registers the
+  # alias `display-manager.service`, and systemd's graphical.target has a
+  # built-in `Wants=display-manager.service`. So greetd still auto-started
+  # on every boot through the alias (found the hard way: first reboot after
+  # deploying game mode booted straight into gamescope). Drop the alias;
+  # a Wants= on a unit that doesn't exist is silently ignored, and
+  # `game-mode` talks to greetd.service by its real name anyway.
+  systemd.services.greetd.aliases = lib.mkForce [ ];
 
   environment.systemPackages = [
     (pkgs.writeShellScriptBin "game-mode" ''
